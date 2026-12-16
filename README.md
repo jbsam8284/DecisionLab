@@ -25,6 +25,3 @@ Make choices you can explain. DecisionLab compares options against weighted crit
 - `sw.js` offline support; `manifest.webmanifest` and `icons/` for installing
 
 
-## After changing any file
-
-Open `sw.js` and change `VERSION` (for example from `v1` to `v2`). Installed copies then pick up the new files the next time they open with internet.
