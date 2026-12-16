@@ -1,6 +1,6 @@
-# DecisionLab
+# JB Decide
 
-Make choices you can explain. DecisionLab compares options against weighted criteria and shows which choice wins, why, and how sure you can be. It runs entirely in the browser: no server, no database, no sign-in. Decisions are saved on the device (browser storage) and can be saved to and opened from a file.
+Make choices you can explain. JB Decide compares options against weighted criteria and shows which choice wins, why, and how sure you can be. It runs entirely in the browser: no server, no database, no sign-in. Decisions are saved on the device (browser storage) and can be saved to and opened from a file.
 
 ## What it does
 

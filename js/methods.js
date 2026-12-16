@@ -1,4 +1,4 @@
-/* DecisionLab decision methods.
+/* JB Decide decision methods.
    Pure maths, no page code, so it can be tested on its own.
    X is the data table: X[i][j] = value of option i on criterion j.
    dirs[j] is 'max' (higher is better) or 'min' (lower is better).

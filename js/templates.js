@@ -1,4 +1,4 @@
-/* DecisionLab ready-made templates.
+/* JB Decide ready-made templates.
    Each template sets out criteria with a sensible starting importance.
    The option names and values are examples only, for the user to replace. */
 (function (root) {

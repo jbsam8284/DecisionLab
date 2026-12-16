@@ -1,6 +1,6 @@
-/* DecisionLab service worker: the app works offline after the first visit.
+/* JB Decide service worker: the app works offline after the first visit.
    Change VERSION whenever you change any of the app's files, so phones pick up the new copy. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'decisionlab-' + VERSION;
 
 const FILES = [

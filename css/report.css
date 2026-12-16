@@ -1,4 +1,4 @@
-/* DecisionLab report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
+/* JB Decide report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
 .report {
   --c0: #9aa0a6; --border: #e1e5ea; --text: #191919; --text-2: #5b636e; --soft: #f0f2f5; --brand: #0b6e75;
   --s0: #9aa0a6; --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;

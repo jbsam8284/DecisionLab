@@ -1,4 +1,4 @@
-/* DecisionLab app: screens, saving and reports. The maths lives in methods.js. */
+/* JB Decide app: screens, saving and reports. The maths lives in methods.js. */
 (function () {
   'use strict';
 
@@ -279,14 +279,14 @@
   }
 
   function renderHome() {
-    document.title = 'DecisionLab';
+    document.title = 'JB Decide';
     var list = decisions.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; });
     var html = [];
     html.push('<section class="hero"><h1>Make choices you can explain</h1>' +
       '<p>Compare options against what matters to you, weigh each criterion, and see which choice wins, why it wins, and how sure you can be.</p>' +
       '<div class="hero-actions"><button type="button" class="primary" data-act="new" data-t="custom">New decision</button>' +
       '<button type="button" class="secondary" data-act="import">Open a decision file</button></div></section>');
-    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install DecisionLab</strong>' +
+    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install JB Decide</strong>' +
       '<p>Add it to your home screen. It works without internet.</p></div>' +
       '<button type="button" class="primary" id="install-main">Install app</button></section>');
     if (list.length) {
@@ -311,17 +311,17 @@
     });
     html.push('</ul>');
     html.push('<p class="footnote">Your decisions are saved on this device only. Nothing is sent anywhere. ' +
-      '<a href="#/about">How DecisionLab works</a></p>');
+      '<a href="#/about">How JB Decide works</a></p>');
     main.innerHTML = html.join('');
     refreshInstall();
   }
 
   function renderAbout() {
-    document.title = 'How it works · DecisionLab';
+    document.title = 'How it works · JB Decide';
     main.innerHTML = '<article class="prose">' +
       '<p><a href="#/" class="back">← All decisions</a></p>' +
-      '<h1>How DecisionLab works</h1>' +
-      '<p>DecisionLab uses multi-criteria decision analysis. You give the options, the criteria, how important each criterion is, and the facts or ratings. DecisionLab does the arithmetic and shows how the answer depends on your choices.</p>' +
+      '<h1>How JB Decide works</h1>' +
+      '<p>JB Decide uses multi-criteria decision analysis. You give the options, the criteria, how important each criterion is, and the facts or ratings. JB Decide does the arithmetic and shows how the answer depends on your choices.</p>' +
       '<h2>Getting values on one scale</h2>' +
       '<p>Criteria come in different units, so each column is first put on a 0 to 1 scale where 1 is the best value. With <strong>ratio to best</strong>, a higher-is-better value x becomes x ÷ max, and a lower-is-better value becomes min ÷ x. With <strong>min–max</strong>, the worst option gets 0 and the best gets 1. A column with zero or negative values always uses min–max.</p>' +
       '<h2>Weighted Sum Model (WSM)</h2>' +
@@ -335,10 +335,10 @@
       '<h2>Pareto analysis</h2>' +
       '<p>An option is dominated when another is at least as good on every criterion and better on one. A dominated option is never worth choosing, whatever the weights.</p>' +
       '<h2>Sensitivity analysis</h2>' +
-      '<p>One criterion’s share of importance is moved from 0% to 100% while the others keep their proportions. DecisionLab finds each point where the best option changes, to a tenth of a percent.</p>' +
+      '<p>One criterion’s share of importance is moved from 0% to 100% while the others keep their proportions. JB Decide finds each point where the best option changes, to a tenth of a percent.</p>' +
       '<h2>Monte Carlo analysis</h2>' +
-      '<p>Real values are rarely exact. DecisionLab repeats the calculation thousands of times, each time moving every value by a random amount within the uncertainty you set (a triangular spread, so small moves are more likely), and the weights too. It counts how often each option comes first. The random numbers come from a fixed seed, so the same settings give the same result.</p>' +
-      '<p class="muted">DecisionLab finds the option that best fits the priorities you enter. It cannot know things you leave out, so treat the result as a well-argued guide.</p>' +
+      '<p>Real values are rarely exact. JB Decide repeats the calculation thousands of times, each time moving every value by a random amount within the uncertainty you set (a triangular spread, so small moves are more likely), and the weights too. It counts how often each option comes first. The random numbers come from a fixed seed, so the same settings give the same result.</p>' +
+      '<p class="muted">JB Decide finds the option that best fits the priorities you enter. It cannot know things you leave out, so treat the result as a well-argued guide.</p>' +
       '</article>';
   }
 
@@ -371,7 +371,7 @@
 
   function renderDecision(d, step) {
     current.d = d; current.step = step;
-    document.title = d.title + ' · DecisionLab';
+    document.title = d.title + ' · JB Decide';
     main.innerHTML = decisionHeader(d, step) + '<div id="step" class="step"></div>' + stepNav(d, step);
     renderStep();
     var act = main.querySelector('.tab.active');
@@ -718,7 +718,7 @@
       return '<tr><td>' + esc(critLabel(c)) + '</td><td class="num"><span class="pm">±</span><input class="num-in short" type="text" inputmode="decimal" data-f="unc" data-id="' + esc(c.id) + '" value="' + c.unc + '" aria-label="Uncertainty of ' + esc(c.name) + ' in percent"> %</td></tr>';
     }).join('');
     return '<section class="card"><h2>How sure are you of the numbers?</h2>' +
-      '<p class="muted">Prices change, ratings are guesses. Say how far each value could be off. DecisionLab reruns the decision many times with values moved at random within those limits.</p>' +
+      '<p class="muted">Prices change, ratings are guesses. Say how far each value could be off. JB Decide reruns the decision many times with values moved at random within those limits.</p>' +
       '<div class="table-wrap"><table class="mini"><thead><tr><th>Criterion</th><th class="num">Could be off by</th></tr></thead><tbody>' + rows +
       '<tr><td>Importance shares</td><td class="num"><span class="pm">±</span><input class="num-in short" type="text" inputmode="decimal" data-f="wunc" value="' + d.settings.wUnc + '" aria-label="Uncertainty of the importance shares in percent"> %</td></tr></tbody></table></div>' +
       '<div class="btn-row"><label class="small">Runs <select data-f="runs">' + [1000, 2000, 5000, 10000].map(function (n) {
@@ -770,7 +770,7 @@
     var wr = M.rank(r.wsm.scores), pr = r.wpm.ok ? M.rank(r.wpm.scores) : null, tr = M.rank(r.topsis.scores);
     var rob = robustness(cx);
     var parts = [];
-    parts.push('<header class="r-head"><p class="r-brand">DecisionLab decision report</p><h1>' + esc(d.title) + '</h1>' +
+    parts.push('<header class="r-head"><p class="r-brand">JB Decide decision report</p><h1>' + esc(d.title) + '</h1>' +
       '<p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + plural(cx.alts.length, 'option', 'options') + ' · ' + plural(cx.crit.length, 'criterion', 'criteria') + ' · Method: ' + esc(methodName(cx.method)) + '</p></header>');
     parts.push('<section><h2>Summary</h2><p class="r-lead">' + esc(h.text) + '</p>' +
       '<p>' + esc(cx.alts[M.topIndex(mc.firstProb)].name) + ' came out best in ' + pct(Math.max.apply(null, mc.firstProb)) + ' of ' + mc.runs.toLocaleString('en-IN') + ' Monte Carlo runs with the stated uncertainty.</p>' +
@@ -801,7 +801,7 @@
         var s = mc.stats[o.i];
         return '<tr><td>' + sw(o.a) + esc(o.a.name) + '</td><td class="num">' + pct(mc.firstProb[o.i]) + '</td><td class="num">' + fmt(s.p50) + '</td><td class="num">' + fmt(s.p5) + '–' + fmt(s.p95) + '</td></tr>';
       }).join('') + '</tbody></table></section>');
-    parts.push('<footer class="r-foot"><p>' + esc(scoreMeaning(cx.method)) + ' Made with DecisionLab, which finds the option that best fits the priorities entered. It cannot weigh what was left out.</p></footer>');
+    parts.push('<footer class="r-foot"><p>' + esc(scoreMeaning(cx.method)) + ' Made with JB Decide, which finds the option that best fits the priorities entered. It cannot weigh what was left out.</p></footer>');
     return { ok: true, html: '<article class="report">' + parts.join('') + '</article>' };
   }
 
@@ -816,7 +816,7 @@
     return '<div class="btn-row report-actions"><button type="button" class="primary" data-act="report-download">Download report</button>' +
       '<button type="button" class="secondary" data-act="print">Print or save as PDF</button>' +
       '<button type="button" class="secondary" data-act="export">Save decision as a file</button></div>' +
-      '<p class="small muted">The report is a web page you can open on any device, email or print. The decision file lets you open this decision again in DecisionLab.</p>' +
+      '<p class="small muted">The report is a web page you can open on any device, email or print. The decision file lets you open this decision again in JB Decide.</p>' +
       b.html;
   }
 
@@ -910,7 +910,7 @@
       var b = reportBody(d);
       if (!b.ok) return;
       getReportCss().then(function (css) {
-        var doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · DecisionLab report</title><style>body{margin:0;padding:16px 0;background:#f0f2f5}' + css + '</style></head><body>' + b.html + '</body></html>';
+        var doc = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · JB Decide report</title><style>body{margin:0;padding:16px 0;background:#f0f2f5}' + css + '</style></head><body>' + b.html + '</body></html>';
         download(slug(d.title) + '-report.html', doc, 'text/html');
         toast('Report downloaded.');
       }).catch(function () { toast('The report could not be made offline. Try again online once.'); });
@@ -941,7 +941,7 @@
     var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), d = current.d;
     if (!f || !d) return;
     var id = t.getAttribute('data-id');
-    if (f === 'title') { d.title = t.value.slice(0, 120) || 'Untitled decision'; document.title = d.title + ' · DecisionLab'; touch(d); }
+    if (f === 'title') { d.title = t.value.slice(0, 120) || 'Untitled decision'; document.title = d.title + ' · JB Decide'; touch(d); }
     else if (f === 'alt-name') { var a = d.alternatives.find(function (x) { return x.id === id; }); a.name = t.value.slice(0, 60); touch(d); }
     else if (f === 'crit-name') { var c = d.criteria.find(function (x) { return x.id === id; }); c.name = t.value.slice(0, 60); touch(d); }
     else if (f === 'crit-unit') { var cu = d.criteria.find(function (x) { return x.id === id; }); cu.unit = t.value.slice(0, 24); touch(d); }
@@ -1029,7 +1029,7 @@
         decisions.push(d); save();
         toast('Opened “' + d.title + '”.');
         go('#/d/' + d.id + '/results');
-      } catch (err) { toast('That file is not a DecisionLab decision.'); }
+      } catch (err) { toast('That file is not a JB Decide decision.'); }
     };
     reader.readAsText(file);
   });

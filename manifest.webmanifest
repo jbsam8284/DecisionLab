@@ -1,6 +1,6 @@
 {
-  "name": "DecisionLab",
-  "short_name": "DecisionLab",
+  "name": "JB Decide",
+  "short_name": "JB Decide",
   "description": "Make choices you can explain: weighted decision analysis in your browser.",
   "id": "./",
   "start_url": "./",

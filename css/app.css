@@ -1,4 +1,4 @@
-/* DecisionLab styles. Light and dark themes; dark follows the device unless the user picks one. */
+/* JB Decide styles. Light and dark themes; dark follows the device unless the user picks one. */
 :root {
   color-scheme: light;
   --bg: #f5f6f8;

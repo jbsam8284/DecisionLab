@@ -1,4 +1,4 @@
-/* DecisionLab charts: small SVG builders that return markup.
+/* JB Decide charts: small SVG builders that return markup.
    Colours come from CSS classes s0..s8 (s0 is grey for options beyond the eighth). */
 (function (root) {
   'use strict';
